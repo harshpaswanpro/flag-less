@@ -1,0 +1,21 @@
+# A camera watches a line and flags parts that may be faulty. A person checks what it flags.
+# Faulty parts are rare, so most flags are good parts. How hard should the camera look?
+rate: 900            # parts an hour on the line
+bad: 0.015           # share of parts that really are faulty
+sep: 3.2             # how far the camera's score pushes a faulty part above a good one, in standard deviations
+checkMin: 40         # seconds to take a part off and look at it
+people: 1            # how many people are watching the flags
+shift: 8             # hours in a shift
+wait: 12             # flags that can wait in the queue before the rest go by unchecked
+missed: 0.04         # share of faulty parts the person misses even when they look
+tired: 0.75          # how often a person still looks when almost every flag is a good part
+firm: 2.2            # how sharply that falls away as the flags get worse
+second: 0.85         # a second look by the computer keeps this share of the false flags out
+secondMiss: 0.05     # and loses this share of the true ones
+escape: 2800         # rupees a faulty part costs if it reaches the customer
+hour: 190            # rupees an hour for the person at the line
+plans:
+  loud: {name: "Flag anything that might be faulty", catch: 0.99, two: 0}
+  mid: {name: "The setting that balances the two errors", catch: 0.0, two: 0}
+  quiet: {name: "Flag only when half the flags are right", catch: 0.0, two: 0}
+  two: {name: "A second look by the computer first", catch: 0.99, two: 1}
